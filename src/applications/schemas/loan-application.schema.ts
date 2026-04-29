@@ -38,8 +38,11 @@ export class LoanApplication {
   @Prop({ required: true })
   consentAccepted: boolean;
 
-  @Prop({ required: true, enum: ['submitted', 'review'] })
-  status: 'submitted' | 'review';
+  @Prop({ type: [String], default: [] })
+  faults: string[];
+
+  @Prop({ required: true, enum: ['submitted', 'review', 'approved', 'rejected', 'faulted'] })
+  status: 'submitted' | 'review' | 'approved' | 'rejected' | 'faulted';
 }
 
 export const LoanApplicationSchema = SchemaFactory.createForClass(LoanApplication);

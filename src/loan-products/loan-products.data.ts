@@ -225,7 +225,7 @@ export const LOAN_PRODUCTS: LoanProductSeed[] = [
   },
   {
     slug: 'loan-against-property',
-    title: 'Loan Against Property',
+    title: 'Loan Against Property (LAP)',
     shortName: 'Property',
     description: 'For large-ticket needs backed by residential, commercial, or industrial property.',
     maxAmount: '₹10Cr',
@@ -258,4 +258,72 @@ export const LOAN_PRODUCTS: LoanProductSeed[] = [
       },
     ],
   },
+  {
+    slug: 'working-capital-finance',
+    title: 'Working Capital Finance',
+    shortName: 'Working Capital',
+    description: 'Keep your business operations running smoothly with flexible funding options like CC, OD, and invoice financing.',
+    maxAmount: '₹5Cr', // more realistic for most SMEs
+    tenure: '12 months (renewable)',
+    rate: '10% onwards',
+    badge: 'Business funding',
+
+    documents: [
+      'PAN card (business/owner)',
+      'Aadhaar card',
+      'GST certificate',
+      'Business registration proof',
+      'Bank statements (last 6–12 months)',
+      'ITR (last 2–3 years)',
+      'Balance sheet & P&L',
+      'GST returns',
+    ],
+
+    applicationFields: [
+      {
+        name: 'businessType',
+        label: 'Business type',
+        type: 'select',
+        placeholder: 'Select business type',
+        required: true,
+        options: ['Proprietorship', 'Partnership', 'Private Limited', 'LLP'],
+      },
+      {
+        name: 'annualTurnover',
+        label: 'Annual turnover',
+        type: 'number',
+        placeholder: 'Enter yearly turnover',
+        required: true,
+      },
+      {
+        name: 'loanType',
+        label: 'Type of working capital',
+        type: 'select',
+        placeholder: 'Select facility',
+        required: true,
+        options: ['Cash Credit', 'Overdraft', 'Invoice Funding', 'Short-term Loan'],
+      },
+      {
+        name: 'requiredAmount',
+        label: 'Required loan amount',
+        type: 'number',
+        placeholder: 'Enter required amount',
+        required: true,
+      },
+      {
+        name: 'businessVintage',
+        label: 'Business vintage (years)',
+        type: 'number',
+        placeholder: 'How many years in business?',
+        required: true,
+      },
+      {
+        name: 'existingLoans',
+        label: 'Existing loans (if any)',
+        type: 'textarea',
+        placeholder: 'Mention existing loans or liabilities',
+        required: false,
+      },
+    ],
+  }
 ];
