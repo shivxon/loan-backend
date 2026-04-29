@@ -9,7 +9,7 @@ export class TrackingService {
   constructor(
     @InjectModel(LoanApplication.name)
     private readonly loanApplicationModel: Model<LoanApplication>,
-  ) {}
+  ) { }
 
   async trackApplication(user: AuthTokenPayload, referenceNumber: string) {
     const application = await this.loanApplicationModel
@@ -25,13 +25,13 @@ export class TrackingService {
     }
 
     // Mask reference number except last 4 digits
-    const maskedRef = application.referenceNumber.replace(/.(?=.{4})/g, '*');
-    
+    // const maskedRef = application.referenceNumber.replace(/.(?=.{4})/g, '*');
+
     // Mask user phone except last 4 digits
     const maskedPhone = application.userPhone.replace(/.(?=.{4})/g, '*');
 
     return {
-      referenceNumber: maskedRef,
+      referenceNumber: application.referenceNumber,
       status: application.status,
       faults: application.faults || [],
       loanType: application.loanType,
