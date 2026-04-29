@@ -17,7 +17,7 @@ export class ApplicationsController {
   }
 
   @Get('mine')
-  findMine(@Req() request: AuthenticatedRequest) {
+  findMine(@Req() request: AuthenticatedRequest) { 
     return this.applicationsService.findMine(request.user);
   }
 }

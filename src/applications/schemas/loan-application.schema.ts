@@ -8,6 +8,9 @@ export class LoanApplication {
   @Prop({ required: true, unique: true })
   referenceNumber: string;
 
+  @Prop({ required: true, trim: true, index: true })
+  userId: string;
+
   @Prop({ required: true, trim: true })
   userPhone: string;
 
@@ -17,17 +20,20 @@ export class LoanApplication {
   @Prop({ required: true, trim: true })
   loanTitle: string;
 
-  @Prop({ type: Object, required: true })
-  applicant: Record<string, string>;
+  @Prop({ type: Object })
+  applicant?: Record<string, string>;
 
-  @Prop({ type: Object, required: true })
-  financial: Record<string, string>;
+  @Prop({ type: Object })
+  identityDetails?: Record<string, string>;
 
-  @Prop({ type: Object, required: true })
-  productDetails: Record<string, string>;
+  @Prop({ type: Object })
+  financial?: Record<string, string>;
 
-  @Prop({ type: Object, required: true })
-  address: Record<string, string>;
+  @Prop({ type: Object })
+  productDetails?: Record<string, string>;
+
+  @Prop({ type: Object })
+  address?: Record<string, string>;
 
   @Prop({ required: true })
   consentAccepted: boolean;
@@ -37,3 +43,14 @@ export class LoanApplication {
 }
 
 export const LoanApplicationSchema = SchemaFactory.createForClass(LoanApplication);
+
+LoanApplicationSchema.index(
+  { userId: 1, loanType: 1 },
+  {
+    unique: true,
+    partialFilterExpression: {
+      userId: { $exists: true },
+      loanType: { $exists: true },
+    },
+  },
+);

@@ -14,8 +14,8 @@ export class User {
   @Prop({ required: true, enum: ['login', 'signup'] })
   mode: 'login' | 'signup';
 
-  @Prop({ required: true })
-  loggedInAt: Date;
+  @Prop()
+  loggedInAt?: Date;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);

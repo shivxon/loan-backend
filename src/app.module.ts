@@ -11,9 +11,10 @@ import { LoanProductsModule } from './loan-products/loan-products.module';
     MongooseModule.forRoot(
       process.env['MONGODB_URI'] ?? 'mongodb://127.0.0.1:27017/loan-db',
     ),
+ 
     AuthModule,
     LoanProductsModule,
     ApplicationsModule,
   ],
 })
-export class AppModule {}
+export class AppModule { }

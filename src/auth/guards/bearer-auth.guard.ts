@@ -1,24 +1,48 @@
-import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  CanActivate,
+  ExecutionContext,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { Request } from 'express';
-import { AuthService, AuthTokenPayload } from '../auth.service';
+import { AuthService } from '../auth.service';
+
+export interface JwtUserPayload {
+  userId: string;          // userId
+  phoneNumber: string;
+  sessionId: string;
+  iat?: number;
+  exp?: number;
+}
 
 export interface AuthenticatedRequest extends Request {
-  user: AuthTokenPayload;
+  user: JwtUserPayload;
 }
 
 @Injectable()
 export class BearerAuthGuard implements CanActivate {
   constructor(private readonly authService: AuthService) {}
 
-  canActivate(context: ExecutionContext): boolean {
+  async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
+
     const authorization = request.headers.authorization;
 
-    if (!authorization?.startsWith('Bearer ')) {
-      throw new UnauthorizedException('Login is required.');
+    if (!authorization || !authorization.startsWith('Bearer ')) {
+      throw new UnauthorizedException('Missing or invalid Authorization header');
     }
 
-    request.user = this.authService.verifyToken(authorization.slice('Bearer '.length));
-    return true;
+    const token = authorization.split(' ')[1];
+
+    try {
+      const payload = await this.authService.verifyToken(token);
+
+      // attach user to request
+      request.user = payload;
+
+      return true;
+    } catch (err) {
+      throw new UnauthorizedException('Invalid or expired token');
+    }
   }
 }

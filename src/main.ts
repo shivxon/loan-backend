@@ -7,12 +7,15 @@ async function bootstrap(): Promise<void> {
 
   app.setGlobalPrefix('api');
   app.enableCors({
-    origin: [
-      'http://localhost:4200',
-      'http://localhost:35685',
-      'http://127.0.0.1:4200',
-      'http://127.0.0.1:35685',
-    ],
+    origin: (
+      origin: string | undefined,
+      callback: (error: Error | null, allow?: boolean) => void,
+    ) => {
+      const isLocalDevOrigin =
+        !origin || /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin);
+
+      callback(null, isLocalDevOrigin);
+    },
     credentials: true,
   });
 
